@@ -1,0 +1,59 @@
+name: Import Rekdot ZIP overlay
+
+on:
+  push:
+    branches:
+      - 'merge/rekdot-final-zip-20261206'
+    paths:
+      - '.merge/READY'
+
+permissions:
+  contents: write
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the merge branch
+        uses: actions/checkout@v4
+        with:
+          ref: merge/rekdot-final-zip-20261206
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Extract and apply ZIP source overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rekdot-overlay
+          cat .merge/part-*.b64 | base64 --decode > /tmp/rekdot-overlay.tar.gz
+          tar -xzf /tmp/rekdot-overlay.tar.gz -C /tmp/rekdot-overlay
+          rsync -a /tmp/rekdot-overlay/ ./
+          rm -rf .merge
+          rm -f .github/workflows/import-zip-overlay.yml
+
+      - name: Build the merged storefront
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit merged source and push branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git commit -m "Merge updated Rekdot ZIP and restore brand styling"
+          git push origin HEAD:refs/heads/merge/rekdot-final-zip-20261206
