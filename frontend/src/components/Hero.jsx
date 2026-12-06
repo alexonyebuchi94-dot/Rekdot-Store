@@ -5,8 +5,6 @@ function ProductArtwork() {
   return (
     <div className="rekdot-scene" aria-hidden="true">
       <div className="rekdot-scene__light" />
-      <div className="rekdot-scene__ring rekdot-scene__ring--one" />
-      <div className="rekdot-scene__ring rekdot-scene__ring--two" />
       <svg className="rekdot-scene__devices" viewBox="0 0 820 650" fill="none" role="presentation">
         <defs>
           <linearGradient id="laptopShell" x1="220" y1="270" x2="560" y2="535" gradientUnits="userSpaceOnUse">
@@ -105,9 +103,6 @@ function ProductArtwork() {
           <path d="M611 485Q628 475 646 484" stroke="#71849A" strokeWidth="3" strokeLinecap="round"/>
         </g>
       </svg>
-      <span className="rekdot-scene__spark rekdot-scene__spark--one" />
-      <span className="rekdot-scene__spark rekdot-scene__spark--two" />
-      <span className="rekdot-scene__spark rekdot-scene__spark--three" />
     </div>
   )
 }
@@ -119,7 +114,6 @@ export default function Hero() {
       <div className="rekdot-coded-hero__inner">
         <div className="rekdot-coded-hero__copy">
           <div className="rekdot-coded-hero__brand"><Logo size={38} /></div>
-          <p className="rekdot-coded-hero__eyebrow">THE FUTURE, WITHIN REACH</p>
           <h1 id="rekdot-hero-title" className="rekdot-coded-hero__title">
             Technology<br />
             that moves you<br />
