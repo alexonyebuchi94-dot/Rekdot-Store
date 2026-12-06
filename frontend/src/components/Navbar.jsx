@@ -41,7 +41,6 @@ export default function Navbar() {
       <nav className="max-w-[90rem] mx-auto flex items-center justify-between px-4 sm:px-6 py-3 gap-3">
         <Link to="/" className="flex items-center gap-2.5 whitespace-nowrap" onClick={closeMenus} aria-label="Rekdot home">
           <Logo size={34} />
-          <span className="font-display italic text-xl sm:text-2xl text-ink leading-none">Rek<span className="text-cyan">dot</span></span>
         </Link>
 
         {/* Desktop nav links */}
