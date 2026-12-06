@@ -108,8 +108,8 @@ export default function ProductPage() {
   return (
     <div className="max-w-[90rem] mx-auto px-4 sm:px-6 py-10">
       <SEO
-        title={`${product.name} — BuxTech`}
-        description={product.description ? product.description.slice(0, 160) : `Buy ${product.name} at BuxTech.`}
+        title={`${product.name} — Rekdot`}
+        description={product.description ? product.description.slice(0, 160) : `Buy ${product.name} at Rekdot.`}
         keywords={Array.isArray(product.keywords) ? product.keywords.join(', ') : undefined}
         path={`/product/${product.id}`}
         image={(product.images && product.images[0]) || product.image}
