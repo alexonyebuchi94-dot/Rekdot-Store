@@ -9,7 +9,7 @@ export default function FAQ() {
   const list = FAQS.filter((f) => !q || (f.q + f.a).toLowerCase().includes(q.toLowerCase()))
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-      <SEO title="FAQ â€” BuxTech" description="Answers about delivery, payment, returns, warranty and tracking at BuxTech." path="/faq"
+      <SEO title="FAQ â€” Rekdot" description="Answers about delivery, payment, returns, warranty and tracking at Rekdot." path="/faq"
         jsonLd={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }} />
       <h1 className="font-display text-4xl text-ink mb-2 tracking-wide">FREQUENTLY ASKED QUESTIONS</h1>
       <p className="text-muted mb-6">Quick answers to the things customers ask most.</p>
@@ -17,15 +17,4 @@ export default function FAQ() {
       <div className="space-y-3">
         {list.map((f, i) => (
           <div key={f.q} className="border border-border rounded-lg bg-surface">
-            <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="w-full flex justify-between items-center gap-4 text-left px-5 py-4 text-ink">
-              {f.q}<span className={`text-cyan transition-transform ${open === i ? 'rotate-45' : ''}`}>ï¼‹</span>
-            </button>
-            {open === i && <p className="px-5 pb-4 text-muted text-sm leading-relaxed">{f.a}</p>}
-          </div>
-        ))}
-        {list.length === 0 && <p className="text-muted">No matches â€” <Link to="/customer-service" className="text-cyan hover:underline">ask our team</Link>.</p>}
-      </div>
-      <div className="mt-10 text-center text-sm text-muted">Still stuck? <Link to="/customer-service" className="text-cyan hover:underline">Talk to Customer Service</Link></div>
-    </div>
-  )
-}
+            <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="w-full flex justify-between items-center gap-4 text-left px-5 py-4 tex¶»§q«^

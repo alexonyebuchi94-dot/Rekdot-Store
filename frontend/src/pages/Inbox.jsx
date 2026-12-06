@@ -40,37 +40,5 @@ export default function Inbox() {
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">
-      <SEO title="Inbox â€” BuxTech" noindex />
-      <h1 className="font-display text-3xl text-ink mb-8 tracking-wide">INBOX</h1>
-
-      {error && <p className="text-red-400 text-sm mb-4">{error}</p>}
-
-      {notifications.length === 0 && !error && (
-        <div className="text-center py-16 border border-border rounded-lg">
-          <p className="text-muted mb-4">No updates yet â€” order activity will show up here.</p>
-          <Link to="/shop" className="text-cyan hover:underline">Start shopping</Link>
-        </div>
-      )}
-
-      <div className="space-y-3">
-        {notifications.map((n, i) => (
-          <Link
-            key={i}
-            to="/orders"
-            className="block border border-border rounded-lg p-4 bg-surface hover:border-cyan transition-colors"
-          >
-            <div className="flex justify-between items-start gap-3">
-              <div>
-                <div className="text-ink text-sm">{n.note}</div>
-                <div className="text-muted text-xs mt-1">Order #{n.orderId}</div>
-              </div>
-              <span className="text-muted text-xs whitespace-nowrap">
-                {new Date(n.at).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </div>
-  )
-}
+      <SEO title="Inbox â€” Rekdot" noindex />
+      <h1 className="font-display text-3xl text-¶»§q«^
