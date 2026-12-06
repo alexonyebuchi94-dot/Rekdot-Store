@@ -16,22 +16,21 @@ export default function ProductCard({ product, onQuickView }) {
   const chip = 'flex h-9 w-9 items-center justify-center rounded-full border border-border bg-base/85 shadow-sm backdrop-blur transition-colors'
 
   return (
-    <div className="glow-card flex flex-col">
-      <div className="relative p-2 sm:p-2.5">
-        <Link to={`/product/${product.id}`} className="group/image block overflow-hidden rounded-xl border border-white/5 bg-[radial-gradient(ellipse_at_center,rgba(35,65,105,.24),rgba(8,14,27,.96))]">
+    <div className="glow-card flex flex-col rounded-xl">
+      <div className="relative">
+        <Link to={`/product/${product.id}`} className="group/image block overflow-hidden rounded-xl border border-border/60 bg-[#f1f2f3]">
           <div className="relative aspect-[4/3] w-full overflow-hidden">
-            <img src={product.images?.[0] || product.image} alt={product.name} className={`h-full w-full object-contain p-4 transition-transform duration-500 ease-out group-hover/image:scale-[1.07] sm:p-5 ${out ? 'opacity-50' : ''}`} loading="lazy" />
-            <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/[.025] to-transparent" />
+            <img src={product.images?.[0] || product.image} alt={product.name} className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover/image:scale-[1.04] ${out ? 'opacity-50' : ''}`} loading="lazy" />
           </div>
         </Link>
-        <div className="absolute left-4 top-4 flex flex-col items-start gap-1.5">
+        <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {off > 0 && <span className="rounded bg-cyan px-2 py-1 text-[10px] font-bold text-[#04101d]">-{off}%</span>}
           {product.flags?.flashSale && <span className="rounded bg-amber-400 px-2 py-1 text-[10px] font-bold text-[#060A14]">⚡ FLASH SALE</span>}
           {product.flags?.isNew && <span className="rounded bg-violet px-2 py-1 text-[10px] font-bold text-white">NEW</span>}
           {product.flags?.bestSeller && <span className="rounded bg-ink px-2 py-1 text-[10px] font-bold text-base">BEST SELLER</span>}
           {out && <span className="rounded bg-red-500/90 px-2 py-1 text-[10px] font-bold text-white">OUT OF STOCK</span>}
         </div>
-        <div className="absolute right-4 top-4 flex flex-col gap-2">
+        <div className="absolute right-3 top-3 flex flex-col gap-2">
           <button type="button" onClick={() => toggleWishlist(product.id)} aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'} aria-pressed={wished} className={`${chip} ${wished ? 'border-red-400/50 text-red-400' : 'text-ink hover:border-cyan hover:text-cyan'}`}>
             <Heart width={16} height={16} filled={wished} />
           </button>
