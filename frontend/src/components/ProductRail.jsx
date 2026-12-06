@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import ProductCard from './ProductCard.jsx'
 
-export default function ProductRail({ title, items, link, onQuickView, cols = 'grid-cols-2 md:grid-cols-4' }) {
+export default function ProductRail({ title, items, link, onQuickView, cols = 'grid-cols-2 sm:grid-cols-3' }) {
   if (!items || items.length === 0) return null
   return (
     <section className="max-w-[90rem] mx-auto px-4 sm:px-6 py-12">
