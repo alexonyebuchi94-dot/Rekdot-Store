@@ -121,8 +121,8 @@ export default function Shop() {
   return (
     <div className="max-w-[90rem] mx-auto px-4 sm:px-6 py-10">
       <SEO
-        title={`${cat ? cat.name + ' — ' : ''}Shop All — BuxTech`}
-        description="Shop laptops, desktops, tech gadgets and gaming gear at BuxTech, delivered across Nigeria."
+        title={`${cat ? cat.name + ' — ' : ''}Shop All — Rekdot`}
+        description="Shop laptops, desktops, tech gadgets and gaming gear at Rekdot, delivered across Nigeria."
         path="/shop"
         jsonLd={{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: products.slice(0, 10).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name })) }}
       />
@@ -155,7 +155,7 @@ export default function Shop() {
               <button onClick={clearAll} className="text-cyan hover:underline text-sm">Clear all filters</button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {filtered.map((p) => <ProductCard key={p.id} product={p} onQuickView={setQv} />)}
             </div>
           )}
