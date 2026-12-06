@@ -839,3 +839,39 @@ h1, h2, h3, h4, h5, h6, .font-display { font-family: "Manrope", sans-serif; }
 @media (max-width: 390px) {
   .rekdot-hero__headline { font-size: 3.35rem; }
 }
+
+
+/* APPROVED REKDOT CINEMATIC HERO ART */
+.rekdot-hero {
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(43, 79, 123, .2), transparent 43%),
+    radial-gradient(ellipse at 38% 90%, rgba(23, 45, 73, .18), transparent 48%),
+    #090d14;
+}
+.rekdot-hero__grid { display: none; }
+.rekdot-hero__glow--left { opacity: .45; }
+.rekdot-hero-art {
+  min-height: 0;
+  width: 100%;
+  align-self: stretch;
+}
+.rekdot-hero-art__image {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, .34));
+}
+.rekdot-hero__description {
+  max-width: 420px;
+  margin-top: 1.35rem;
+  color: #aab7c8;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.7;
+}
+.rekdot-hero__actions { margin-top: 2rem; }
+@media (max-width: 700px) {
+  .rekdot-hero-art { min-height: 0; margin: .2rem -.5rem 0; }
+  .rekdot-hero-art__image { width: 100%; }
+}
