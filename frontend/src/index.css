@@ -898,3 +898,118 @@ h1, h2, h3, h4, h5, h6, .font-display { font-family: "Manrope", sans-serif; }
   object-fit: contain;
   filter: none;
 }
+
+
+/* FULL-SCREEN RESPONSIVE CAMPAIGN HERO */
+.rekdot-hero.rekdot-hero--full-art {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  place-items: center;
+  isolation: isolate;
+  background: #070b12;
+}
+.rekdot-hero--full-art .rekdot-hero__backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: -24px;
+  background-image: url("https://res.cloudinary.com/tiowm2qm/image/upload/v1796528519/Technology_That_Moves_You_Forward.png");
+  background-position: center;
+  background-size: cover;
+  filter: blur(22px);
+  opacity: .34;
+  transform: scale(1.04);
+}
+.rekdot-hero--full-art::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, rgba(4,8,15,.2), rgba(4,8,15,.08) 50%, rgba(4,8,15,.32));
+  pointer-events: none;
+}
+.rekdot-hero--full-art .rekdot-hero__art-frame {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 1672px;
+  max-height: 100%;
+  place-items: center;
+}
+.rekdot-hero--full-art .rekdot-hero-art__image--full {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 100svh;
+  margin: 0;
+  object-fit: contain;
+  filter: none;
+}
+.rekdot-hero--full-art .rekdot-hero__cta-hotspot {
+  position: absolute;
+  top: 68.2%;
+  left: 6.55%;
+  display: flex;
+  width: 18.2%;
+  height: 7.5%;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: transparent;
+  font-size: 0;
+  text-decoration: none;
+  outline-offset: 4px;
+}
+.rekdot-hero--full-art .rekdot-hero__cta-hotspot:focus-visible {
+  border-color: #dcecff;
+  outline: 2px solid #8eb9ed;
+}
+@media (max-width: 900px) {
+  .rekdot-hero.rekdot-hero--full-art {
+    min-height: 100svh;
+  }
+  .rekdot-hero--full-art .rekdot-hero__cta-hotspot {
+    width: clamp(8.5rem, 34vw, 11rem);
+    height: 44px;
+    top: 68.2%;
+    left: 6.55%;
+    gap: .55rem;
+    border: 1px solid rgba(224,237,255,.88);
+    background: rgba(5,10,18,.78);
+    color: #f7f9fc;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.22);
+  }
+}
+@media (max-width: 480px) {
+  .rekdot-hero.rekdot-hero--full-art {
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+  .rekdot-hero--full-art .rekdot-hero__art-frame {
+    width: 100%;
+  }
+  .rekdot-hero--full-art .rekdot-hero-art__image--full {
+    width: 100%;
+    height: auto;
+  }
+  .rekdot-hero--full-art .rekdot-hero__cta-hotspot {
+    top: 68.2%;
+    left: 6.5%;
+    width: 36vw;
+    max-width: 9.5rem;
+    height: 44px;
+  }
+}
