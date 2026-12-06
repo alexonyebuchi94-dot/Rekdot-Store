@@ -18,7 +18,7 @@ export default function FeaturedProducts() {
       <div className="flex items-end justify-between mb-8">
         <h2 className="font-display text-3xl sm:text-4xl text-ink">Featured products</h2>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
         {featured.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
