@@ -42,4 +42,33 @@ export default function StoreLayout() {
       {!isLanding && <Loader />}
       <ScrollManager />
       {!ready && !isLanding
-    ¶»§q«^
+        ? <div className="flex-1 min-h-screen" />
+        : <Inner key={ver} isLanding={isLanding} />}
+    </div>
+  )
+}
+
+function Inner({ isLanding }) {
+  return (
+    <>
+      {!isLanding && (
+        <>
+          <AnnouncementBar />
+          <Navbar />
+        </>
+      )}
+      <main className="flex-1 w-full">
+        <Outlet />
+      </main>
+      <Footer />
+      {!isLanding && (
+        <>
+          <LiveActivityToast />
+          <CompareBar />
+          <AbandonedCartReminder />
+          <ChatLauncher />
+        </>
+      )}
+    </>
+  )
+}

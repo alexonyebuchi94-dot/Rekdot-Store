@@ -13,4 +13,14 @@ export default function ShippingPolicy() {
         <h2 className="font-display text-xl text-ink pt-2">Delivery times</h2>
         <p>Lagos: 1–2 business days · Ogun, Oyo and Abuja (FCT): 2–3 business days · All other states: 3–5 business days. Remote locations may take a little longer and we will tell you if that applies to you.</p>
         <h2 className="font-display text-xl text-ink pt-2">Delivery fees</h2>
-        <p>Fees depend on your state and the weight of your order: from ₦1,800 in Lagos, ₦3,000 for Ogun, Oyo and Abuja, and ₦4,500 elsewhere, plus a small charge per kilogram above 2kg. Use the shipping calculator in your cart for an exact figure. Orde���q�^
+        <p>Fees depend on your state and the weight of your order: from ₦1,800 in Lagos, ₦3,000 for Ogun, Oyo and Abuja, and ₦4,500 elsewhere, plus a small charge per kilogram above 2kg. Use the shipping calculator in your cart for an exact figure. Orders of ₦150,000 and above ship free.</p>
+        <h2 className="font-display text-xl text-ink pt-2">Tracking</h2>
+        <p>Every order has an Order ID. Track it any time on the <Link to="/orders" className="text-cyan hover:underline">Orders page</Link> — no login required. You also receive email and SMS updates.</p>
+        <h2 className="font-display text-xl text-ink pt-2">Receiving your order</h2>
+        <p>Please inspect your package at delivery. If it is damaged, tell the rider and contact us within 48 hours so we can sort it out quickly.</p>
+        <h2 className="font-display text-xl text-ink pt-2">Need help?</h2>
+        <p>Reach us on the <Link to="/customer-service" className="text-cyan hover:underline">Customer Service page</Link> or WhatsApp 0812 359 0484.</p>
+      </div>
+    </div>
+  )
+}

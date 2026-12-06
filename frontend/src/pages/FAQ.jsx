@@ -17,4 +17,15 @@ export default function FAQ() {
       <div className="space-y-3">
         {list.map((f, i) => (
           <div key={f.q} className="border border-border rounded-lg bg-surface">
-            <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="w-full flex justify-between items-center gap-4 text-left px-5 py-4 tex¶»§q«^
+            <button onClick={() => setOpen(open === i ? -1 : i)} aria-expanded={open === i} className="w-full flex justify-between items-center gap-4 text-left px-5 py-4 text-ink">
+              {f.q}<span className={`text-cyan transition-transform ${open === i ? 'rotate-45' : ''}`}>ï¼‹</span>
+            </button>
+            {open === i && <p className="px-5 pb-4 text-muted text-sm leading-relaxed">{f.a}</p>}
+          </div>
+        ))}
+        {list.length === 0 && <p className="text-muted">No matches â€” <Link to="/customer-service" className="text-cyan hover:underline">ask our team</Link>.</p>}
+      </div>
+      <div className="mt-10 text-center text-sm text-muted">Still stuck? <Link to="/customer-service" className="text-cyan hover:underline">Talk to Customer Service</Link></div>
+    </div>
+  )
+}

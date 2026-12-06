@@ -12,4 +12,9 @@ export default function ReturnsPolicy() {
           <a href="mailto:support@rekdot.com.ng" className="text-cyan hover:underline">support@rekdot.com.ng</a> or{' '}
           <a href="tel:+2348123590484" className="text-cyan hover:underline">0812 359 0484</a> with your Order ID and photos of the item.</p>
         <p>Approved returns must be unused, in original packaging, with all accessories included. Once we receive and inspect the item, we process a replacement or refund within 5â€“7 business days.</p>
-        <p>Refunds go back to the original payment method via Paystack. Delivery fees are non-refundable unless the return is due to our error. You ¶»§q«^
+        <p>Refunds go back to the original payment method via Paystack. Delivery fees are non-refundable unless the return is due to our error. You can also cancel an order from the Orders page any time before it ships.</p>
+        <p>Items damaged through misuse, liquid or physical damage, or returned outside the return window are not eligible. Warranty claims follow our <Link to="/warranty" className="text-cyan hover:underline">Warranty terms</Link>.</p>
+      </div>
+    </div>
+  )
+}
