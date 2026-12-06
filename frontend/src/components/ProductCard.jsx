@@ -12,6 +12,9 @@ export default function ProductCard({ product, onQuickView }) {
   const comparing = compare.includes(product.id)
   const out = product.stock <= 0
   const off = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
+  const imageSrc = product.images?.[0] || product.image
+  const isGeneratedPlaceholder = typeof imageSrc === 'string' && imageSrc.startsWith('data:image/svg+xml')
+  const imageFit = isGeneratedPlaceholder ? 'object-contain p-4 sm:p-5' : 'object-cover'
 
   const chip = 'flex h-9 w-9 items-center justify-center rounded-full border border-border bg-base/85 shadow-sm backdrop-blur transition-colors'
 
@@ -20,7 +23,7 @@ export default function ProductCard({ product, onQuickView }) {
       <div className="relative">
         <Link to={`/product/${product.id}`} className="group/image block overflow-hidden rounded-xl border border-border/60 bg-[#f1f2f3]">
           <div className="relative aspect-[4/3] w-full overflow-hidden">
-            <img src={product.images?.[0] || product.image} alt={product.name} className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover/image:scale-[1.04] ${out ? 'opacity-50' : ''}`} loading="lazy" />
+            <img src={imageSrc} alt={product.name} className={`h-full w-full ${imageFit} transition-transform duration-500 ease-out group-hover/image:scale-[1.04] ${out ? 'opacity-50' : ''}`} loading="lazy" />
           </div>
         </Link>
         <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
