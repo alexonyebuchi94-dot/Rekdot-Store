@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin
-Disallow: /admin/dashboard
-Disallow: /admin/products
-
-Sitemap: https://www.rekdot.com.ng/sitemap.xml
