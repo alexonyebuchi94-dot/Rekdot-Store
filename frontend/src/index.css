@@ -875,3 +875,26 @@ h1, h2, h3, h4, h5, h6, .font-display { font-family: "Manrope", sans-serif; }
   .rekdot-hero-art { min-height: 0; margin: .2rem -.5rem 0; }
   .rekdot-hero-art__image { width: 100%; }
 }
+
+
+/* FULL-ART LANDING HERO — the approved campaign image is the complete hero.
+   Do not split it into a text column and a separate product-image column. */
+.rekdot-hero.rekdot-hero--full-art {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #090d14;
+}
+.rekdot-hero--full-art .rekdot-hero-art__image--full {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+  filter: none;
+}
