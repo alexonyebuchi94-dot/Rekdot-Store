@@ -3,10 +3,7 @@ import { useEffect, useState } from 'react'
 import { loadCatalog } from '../lib/catalog.js'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
-import LiveActivityToast from './LiveActivityToast.jsx'
-import AnnouncementBar from './AnnouncementBar.jsx'
 import CompareBar from './CompareBar.jsx'
-import AbandonedCartReminder from './AbandonedCartReminder.jsx'
 import Loader from './Loader.jsx'
 import ChatLauncher from './ChatLauncher.jsx'
 
@@ -51,21 +48,14 @@ export default function StoreLayout() {
 function Inner({ isLanding }) {
   return (
     <>
-      {!isLanding && (
-        <>
-          <AnnouncementBar />
-          <Navbar />
-        </>
-      )}
+      {!isLanding && <Navbar />}
       <main className="flex-1 w-full">
         <Outlet />
       </main>
       <Footer />
       {!isLanding && (
         <>
-          <LiveActivityToast />
           <CompareBar />
-          <AbandonedCartReminder />
           <ChatLauncher />
         </>
       )}
