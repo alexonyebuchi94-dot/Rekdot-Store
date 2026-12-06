@@ -99,7 +99,7 @@ export default function Checkout() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid lg:grid-cols-3 gap-10">
-      <SEO title="Checkout — BuxTech" noindex />
+      <SEO title="Checkout — Rekdot" noindex />
       <form onSubmit={handleSubmit} className="lg:col-span-2 space-y-6">
         <h1 className="font-display text-3xl sm:text-4xl text-ink tracking-wide">CHECKOUT</h1>
         {error && <div className="border border-red-500/40 bg-red-500/10 text-red-300 text-sm rounded p-3">{error}</div>}

@@ -20,7 +20,7 @@ export default function Wishlist() {
 
   return (
     <div className="max-w-[90rem] mx-auto px-4 sm:px-6 py-12">
-      <SEO title="My Wishlist — BuxTech" noindex />
+      <SEO title="My Wishlist — Rekdot" noindex />
       <div className="flex flex-wrap items-end justify-between gap-3 mb-8">
         <h1 className="font-display text-3xl sm:text-4xl text-ink tracking-wide">MY WISHLIST <span className="text-cyan text-xl">({items.length})</span></h1>
         {items.length > 0 && <button onClick={moveAll} className="border border-cyan text-cyan rounded px-4 py-2 text-sm hover:bg-cyan/10">Add all in-stock to cart</button>}

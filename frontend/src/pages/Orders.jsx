@@ -127,7 +127,7 @@ export default function Orders() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-      <SEO title="Orders & Tracking — BuxTech" description="Track your BuxTech order by ID, view order history, download invoices, cancel or request a return." path="/orders" />
+      <SEO title="Orders & Tracking — Rekdot" description="Track your Rekdot order by ID, view order history, download invoices, cancel or request a return." path="/orders" />
       <h1 className="font-display text-3xl sm:text-4xl text-ink mb-8 tracking-wide">ORDERS</h1>
 
       {/* Track without login */}

@@ -330,7 +330,7 @@ export default function ProductPage() {
                   <StarRating value={r.rating} size={14} />
                 </div>
                 {r.comment && <p className="text-muted text-sm">{r.comment}</p>}
-                {r.reply && <p className="text-sm mt-2 pl-3 border-l-2 border-cyan text-ink"><span className="text-cyan text-xs font-mono-price block">REPLY FROM BUXTECH</span>{r.reply}</p>}
+                {r.reply && <p className="text-sm mt-2 pl-3 border-l-2 border-cyan text-ink"><span className="text-cyan text-xs font-mono-price block">REPLY FROM Rekdot</span>{r.reply}</p>}
               </div>
             ))}
           </div>

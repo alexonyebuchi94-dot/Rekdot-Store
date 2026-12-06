@@ -23,36 +23,52 @@ function ScrollManager() {
 }
 
 export default function StoreLayout() {
+  const { pathname } = useLocation()
+  const isLanding = pathname === '/'
   const [ver, setVer] = useState(0)
   const [ready, setReady] = useState(false)
+
   useEffect(() => {
-    // Show the page after the catalog loads — or after 3.5s with the built-in one if the server is waking up
+    // Render the text-led entry immediately while the catalogue loads in the background.
     const t = setTimeout(() => setReady(true), 3500)
-    loadCatalog().then((ok) => { if (ok) setVer((v) => v + 1) }).finally(() => { clearTimeout(t); setReady(true) })
+    loadCatalog()
+      .then((ok) => { if (ok) setVer((v) => v + 1) })
+      .finally(() => { clearTimeout(t); setReady(true) })
     return () => clearTimeout(t)
   }, [])
+
   return (
     <div className="min-h-screen flex flex-col bg-base">
-      <Loader />
+      {!isLanding && <Loader />}
       <ScrollManager />
-      {!ready ? <div className="flex-1 min-h-screen" /> : <Inner key={ver} />}
+      {!ready && !isLanding
+        ? <div className="flex-1 min-h-screen" />
+        : <Inner key={ver} isLanding={isLanding} />}
     </div>
   )
 }
 
-function Inner() {
+function Inner({ isLanding }) {
   return (
     <>
-      <AnnouncementBar />
-      <Navbar />
+      {!isLanding && (
+        <>
+          <AnnouncementBar />
+          <Navbar />
+        </>
+      )}
       <main className="flex-1 w-full">
         <Outlet />
       </main>
       <Footer />
-      <LiveActivityToast />
-      <CompareBar />
-      <AbandonedCartReminder />
-      <ChatLauncher />
+      {!isLanding && (
+        <>
+          <LiveActivityToast />
+          <CompareBar />
+          <AbandonedCartReminder />
+          <ChatLauncher />
+        </>
+      )}
     </>
   )
 }

@@ -4,7 +4,7 @@ import SEO from '../../components/SEO.jsx'
 export default function ShippingPolicy() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-20">
-      <SEO title="Shipping & Delivery Policy — BuxTech" description="BuxTech delivery times, fees, tracking and free-shipping threshold across Nigeria." path="/shipping-policy" />
+      <SEO title="Shipping & Delivery Policy — Rekdot" description="Rekdot delivery times, fees, tracking and free-shipping threshold across Nigeria." path="/shipping-policy" />
       <h1 className="font-display text-4xl sm:text-5xl text-ink mb-8 tracking-wide">SHIPPING &amp; DELIVERY</h1>
       <div className="space-y-5 text-muted leading-relaxed">
         <p>Last updated: November 2026</p>

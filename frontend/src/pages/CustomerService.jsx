@@ -24,7 +24,7 @@ export default function CustomerService() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
-      <SEO title="Customer Service — BuxTech" description="Get help fast: AI assistant, live human chat, WhatsApp, phone and a follow-up form." path="/customer-service" />
+      <SEO title="Customer Service — Rekdot" description="Get help fast: AI assistant, live human chat, WhatsApp, phone and a follow-up form." path="/customer-service" />
       <h1 className="font-display text-4xl sm:text-5xl text-ink mb-3 tracking-wide">CUSTOMER SERVICE</h1>
       <p className="text-muted mb-10 max-w-2xl">{site.content.customerService.intro}{site.content.customerService.hours && <span className="block mt-2 text-cyan text-sm">{site.content.customerService.hours}</span>}</p>
 
@@ -38,7 +38,7 @@ export default function CustomerService() {
           <div>
             <h2 className="font-display text-lg text-ink mb-3">2 · TALK TO A HUMAN</h2>
             <div className="grid sm:grid-cols-3 gap-3">
-              <a href={`https://wa.me/${site.store.whatsapp}?text=${encodeURIComponent('Hello BuxTech, I need help with…')}`} target="_blank" rel="noopener noreferrer" className="border border-[#25D366]/50 rounded-lg p-4 hover:bg-[#25D366]/10 transition-colors">
+              <a href={`https://wa.me/${site.store.whatsapp}?text=${encodeURIComponent('Hello Rekdot, I need help with…')}`} target="_blank" rel="noopener noreferrer" className="border border-[#25D366]/50 rounded-lg p-4 hover:bg-[#25D366]/10 transition-colors">
                 <div className="text-ink font-medium text-sm">WhatsApp</div><div className="text-muted text-xs mt-1">Chat with an agent</div>
               </a>
               <a href={`tel:${site.store.phone}`} className="border border-border rounded-lg p-4 hover:border-cyan transition-colors">

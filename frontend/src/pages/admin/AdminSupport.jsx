@@ -18,7 +18,7 @@ function Messages() {
               <div className="flex flex-wrap justify-between gap-2"><div><span className="text-ink font-medium">{m.name}</span> <span className="text-muted text-xs">· {m.email}</span><div className="text-xs text-cyan mt-0.5">{m.topic}{m.orderId && ` · Order ${m.orderId}`}</div></div><div className="text-right"><Badge tone={m.status === 'resolved' ? 'green' : 'amber'}>{m.status}</Badge><div className="text-xs text-muted mt-1">{new Date(m.createdAt).toLocaleString('en-NG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div></div></div>
               <p className="text-sm text-muted mt-3 whitespace-pre-wrap">{m.message}</p>
               <div className="flex gap-2 mt-4 flex-wrap">
-                <a href={`mailto:${m.email}?subject=${encodeURIComponent('Re: your BuxTech message')}`}><Btn variant="soft">Reply by email</Btn></a>
+                <a href={`mailto:${m.email}?subject=${encodeURIComponent('Re: your Rekdot message')}`}><Btn variant="soft">Reply by email</Btn></a>
                 {m.status === 'open' ? <Btn onClick={() => mark(m, 'resolved')}>Mark resolved</Btn> : <Btn onClick={() => mark(m, 'open')}>Reopen</Btn>}
               </div>
             </Card>))}</div>
@@ -69,7 +69,7 @@ function Chats() {
               {chat.messages.map((m, i) => (
                 <div key={i} className={`flex ${m.from === 'user' ? 'justify-start' : 'justify-end'}`}>
                   <div className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${m.from === 'user' ? 'bg-base border border-border text-ink' : m.from === 'agent' ? 'bg-cyan text-base' : 'bg-violet/20 border border-violet/30 text-ink'}`}>
-                    <div className="text-[10px] opacity-70 mb-0.5 uppercase">{m.from === 'user' ? 'Customer' : m.from === 'bot' ? 'BuxBot (AI)' : 'Agent'}</div>{m.text}
+                    <div className="text-[10px] opacity-70 mb-0.5 uppercase">{m.from === 'user' ? 'Customer' : m.from === 'bot' ? 'Rekdot Assistant (AI)' : 'Agent'}</div>{m.text}
                   </div>
                 </div>))}
               <div ref={end} />

@@ -26,7 +26,7 @@ export default function Reviews() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-14">
-      <SEO title="Customer Reviews — BuxTech" description="See what BuxTech customers say, and share your own review." path="/reviews" />
+      <SEO title="Customer Reviews — Rekdot" description="See what Rekdot customers say, and share your own review." path="/reviews" />
       <h1 className="font-display text-4xl sm:text-5xl text-ink mb-2 tracking-wide">CUSTOMER REVIEWS</h1>
       <div className="flex items-center gap-3 mb-10 text-muted">
         <StarRating value={Math.round(avg)} size={20} /><span><span className="text-ink font-medium">{avg.toFixed(1)}</span> from {reviews.length} recent reviews</span>
@@ -61,7 +61,7 @@ export default function Reviews() {
                 <StarRating value={r.rating} size={14} />
               </div>
               {r.comment && <p className="text-muted text-sm leading-relaxed mb-3">{r.comment}</p>}
-              {r.reply && <p className="text-sm mb-3 pl-3 border-l-2 border-cyan text-ink"><span className="text-cyan text-xs font-mono-price block">REPLY FROM BUXTECH</span>{r.reply}</p>}
+              {r.reply && <p className="text-sm mb-3 pl-3 border-l-2 border-cyan text-ink"><span className="text-cyan text-xs font-mono-price block">REPLY FROM Rekdot</span>{r.reply}</p>}
               <div className="flex justify-between text-xs text-muted">
                 {r.product ? <Link to={`/product/${r.product.id}`} className="text-cyan hover:underline truncate max-w-[70%]">{r.product.name}</Link> : <span />}
                 <span>{new Date(r.date).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>

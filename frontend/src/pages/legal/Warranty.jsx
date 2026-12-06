@@ -5,14 +5,14 @@ export default function Warranty() {
       <div className="space-y-5 text-muted leading-relaxed">
         <p>Last updated: August 2026</p>
         <p>
-          Laptops, desktops, gadgets and accessories sold on BuxTech are covered against manufacturing
+          Laptops, desktops, gadgets and accessories sold on Rekdot are covered against manufacturing
           defects for a standard warranty period from the date of delivery, unless otherwise
           stated on the individual product page.
         </p>
         <p>
           To make a warranty claim, contact us at{' '}
-          <a href="mailto:buxtech27@gmail.com" className="text-cyan hover:underline">
-            buxtech27@gmail.com
+          <a href="mailto:support@rekdot.com.ng" className="text-cyan hover:underline">
+            support@rekdot.com.ng
           </a>{' '}
           or{' '}
           <a href="tel:+2348123590484" className="text-cyan hover:underline">
@@ -25,7 +25,7 @@ export default function Warranty() {
           unauthorized repair, power surges, liquid damage, or normal wear and tear.
         </p>
         <p>
-          Approved warranty claims are repaired or replaced at BuxTech's discretion.
+          Approved warranty claims are repaired or replaced at Rekdot's discretion.
         </p>
       </div>
     </div>

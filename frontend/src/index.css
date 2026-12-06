@@ -252,3 +252,87 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 html, body { font-family: "Plus Jakarta Sans", sans-serif; }
 h1, h2, h3, h4, h5, h6, .font-display { font-family: "Manrope", sans-serif; }
 .price, .product-price, [data-price], .font-price { font-family: "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; }
+
+/* REKDOT TEXT-ONLY LANDING HERO */
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4.5vw, 5.5rem);
+  background: rgb(var(--c-base));
+}
+
+.landing-hero__atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 47%, rgb(54 91 145 / .16), transparent 56%),
+    linear-gradient(135deg, rgb(255 255 255 / .018), transparent 48%);
+}
+
+.landing-hero__content {
+  display: flex;
+  width: 100%;
+  max-width: 112rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 3.2vw, 3.5rem);
+  text-align: center;
+}
+
+.landing-hero__brand {
+  margin: 0;
+  padding-left: .48em;
+  color: rgb(var(--c-cyan));
+  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(.68rem, .85vw, .9rem);
+  font-weight: 700;
+  letter-spacing: .48em;
+  line-height: 1;
+}
+
+.landing-hero__headline {
+  width: 100%;
+  margin: 0;
+  color: rgb(var(--c-ink));
+  font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(3.5rem, 11.4vw, 12rem);
+  font-weight: 500;
+  letter-spacing: -.078em;
+  line-height: .91;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.landing-hero__line {
+  display: block;
+}
+
+.landing-hero__line--accent {
+  color: rgb(113 153 207);
+  font-weight: 450;
+}
+
+@media (max-width: 640px) {
+  .landing-hero {
+    padding: 1.25rem;
+  }
+
+  .landing-hero__content {
+    gap: 1.75rem;
+  }
+
+  .landing-hero__headline {
+    font-size: clamp(3.25rem, 14.5vw, 5.6rem);
+    letter-spacing: -.075em;
+    line-height: .96;
+  }
+}

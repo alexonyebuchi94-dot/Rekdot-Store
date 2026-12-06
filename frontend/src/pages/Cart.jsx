@@ -14,7 +14,7 @@ export default function Cart() {
   if (items.length === 0) {
     return (
       <div className="max-w-3xl mx-auto px-6 py-24 text-center">
-        <SEO title="Your Cart — BuxTech" noindex />
+        <SEO title="Your Cart — Rekdot" noindex />
         <h1 className="font-display text-4xl text-ink mb-4 tracking-wide">YOUR CART IS EMPTY</h1>
         <p className="text-muted mb-8">Browse the catalog and find something worth adding.</p>
         <Link to="/shop" className="inline-block bg-cyan text-base font-semibold px-8 py-3 rounded shadow-glow">Shop Now</Link>
@@ -33,7 +33,7 @@ export default function Cart() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-      <SEO title="Your Cart — BuxTech" noindex />
+      <SEO title="Your Cart — Rekdot" noindex />
       <h1 className="font-display text-3xl sm:text-4xl text-ink mb-8 tracking-wide">YOUR CART</h1>
 
       <div className="grid lg:grid-cols-[1fr_24rem] gap-8">
@@ -68,7 +68,7 @@ export default function Cart() {
               </div>
             ) : (
               <form onSubmit={submitPromo} className="flex gap-2">
-                <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="e.g. BUX10" className="flex-1 min-w-0 bg-base border border-border rounded px-3 py-2 text-sm text-ink focus:border-cyan outline-none uppercase" />
+                <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="e.g. REKDOT10" className="flex-1 min-w-0 bg-base border border-border rounded px-3 py-2 text-sm text-ink focus:border-cyan outline-none uppercase" />
                 <button className="border border-cyan text-cyan rounded px-4 text-sm hover:bg-cyan/10">Apply</button>
               </form>
             )}

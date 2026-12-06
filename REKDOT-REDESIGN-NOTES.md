@@ -1,20 +1,19 @@
-# Rekdot storefront review and visual refinement
+# Rekdot brand and storefront direction
 
-## Changes made
-- Reworked the main landing-page hero around a clearer retail message and a more deliberate editorial layout.
-- Removed the large diagonal colour slab and replaced the equal-weight category treatment with an asymmetric category grid.
-- Refined typography to Inter for interface/body copy and Manrope for headings.
-- Reduced decorative effects, glow, blur, oversized rounding and hover shadows.
-- Made product surfaces quieter so product photography, names and prices carry the visual hierarchy.
-- Updated canonical, Open Graph, sitemap and robots URLs to https://rekdot.com.ng.
-- Corrected the default social image path to the existing /favicon.png asset.
+## Brand
+- The storefront identity is Rekdot throughout customer-facing pages, metadata, policy pages, messages and support links.
+- Use the original Rekdot mark and the restrained slate, white and sapphire-blue palette.
+- Typography: Manrope for display headings and Plus Jakarta Sans for body copy and prices.
 
-## Items deliberately not changed
-- The existing buxtech27@gmail.com support address remains in the storefront and transactional email templates because a replacement Rekdot mailbox has not been supplied. Do not replace it with an assumed address; update all references once the correct mailbox is confirmed.
-- Existing phone/WhatsApp details, shipping fees, warranty claims, product catalogue, payment flow, admin tools and backend settings were left unchanged.
+## Landing experience
+- The root route (/) is a full-viewport, text-led introduction.
+- The first screen contains only the Rekdot wordmark text and the oversized hero headline.
+- The root entry screen has no announcement strip, navigation bar, product imagery, category tiles, buttons, floating widgets or supporting paragraphs.
+- The rest of the landing content remains below the first screen for visitors who scroll.
+- The shopping homepage remains at /home, with the regular store navigation and promotional content.
 
-## Deployment findings
-- The connected Vercel project is named buxtech-store and is linked to alexonyebuchi94-dot/Buxtech-Store on GitHub.
-- Its configured Vercel domain list currently shows buxtech-store.vercel.app; rekdot.com.ng was not found as a domain attached to that project.
-- The repository's current main branch contains an older BuxTech version of the homepage and SEO metadata than the refined Rekdot project.
-- A local production build could not be run in this environment because dependencies were not present and the npm registry package required for installation was not cached. Run npm ci and npm run build in the frontend directory before promoting the changes to production.
+## Application structure
+- Frontend source and public assets live under frontend/.
+- Backend API source lives under backend/.
+- Keep the existing payment, authentication, catalogue, admin, email, database and shipping flows intact when refining presentation.
+- Store contact details are read from the live store settings; the customer-facing support address is support@rekdot.com.ng.
