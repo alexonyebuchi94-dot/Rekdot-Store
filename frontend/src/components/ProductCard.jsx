@@ -14,7 +14,7 @@ export default function ProductCard({ product, onQuickView }) {
   const off = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const imageSrc = product.images?.[0] || product.image
   const isGeneratedPlaceholder = typeof imageSrc === 'string' && imageSrc.startsWith('data:image/svg+xml')
-  const imageFit = isGeneratedPlaceholder ? 'object-contain p-4 sm:p-5' : 'object-cover'
+  const imageFit = isGeneratedPlaceholder ? 'object-cover p-4 sm:p-5' : 'object-cover'
 
   const chip = 'flex h-9 w-9 items-center justify-center rounded-full border border-border bg-base/85 shadow-sm backdrop-blur transition-colors'
 

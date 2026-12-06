@@ -236,3 +236,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 :root[data-theme='light'] .bg-cyan.text-white\/90,
 :root[data-theme='light'] .bg-cyan .text-white\/90 { color: rgb(4 16 29); }
 :root[data-theme='light'] .dark-scope .bg-white { background-color: rgb(255 255 255); }
+
+
+/* REKDOT BRAND RESTORE — December 2026 */
+:root {
+  --c-base: 9 13 20;
+  --c-surface: 15 22 32;
+  --c-surface-hover: 22 30 42;
+  --c-border: 38 49 65;
+  --c-cyan: 68 132 218;
+  --c-violet: 82 105 190;
+  --c-ink: 242 244 247;
+  --c-muted: 151 164 184;
+}
+html, body { font-family: "Plus Jakarta Sans", sans-serif; }
+h1, h2, h3, h4, h5, h6, .font-display { font-family: "Manrope", sans-serif; }
+.price, .product-price, [data-price], .font-price { font-family: "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; }
