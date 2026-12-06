@@ -32,8 +32,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/rekdot-overlay
-          cat .merge/part-*.b64 | base64 --decode > /tmp/rekdot-overlay.tar.gz
-          tar -xzf /tmp/rekdot-overlay.tar.gz -C /tmp/rekdot-overlay
+          cat .merge/part-*.b64 | base64 --decode | xz -dc > /tmp/rekdot-overlay.tar
+          tar -xf /tmp/rekdot-overlay.tar -C /tmp/rekdot-overlay
           rsync -a /tmp/rekdot-overlay/ ./
           rm -rf .merge
           rm -f .github/workflows/import-zip-overlay.yml
