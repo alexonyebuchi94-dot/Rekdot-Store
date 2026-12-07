@@ -12,8 +12,8 @@ export default function AdminContent() {
       const content = JSON.parse(JSON.stringify(data.content))
       setC({
         ...content,
-        heroHeadline: content.heroHeadline || 'Technology that\nmoves you\nforward.',
-        heroDescription: content.heroDescription || 'Discover laptops, desktops, smart gadgets and gaming gear selected for the way you work, create and play.',
+        heroHeadline: content.heroHeadline || 'Technology\nthat moves you\nforward.',
+        heroDescription: content.heroDescription || '',
         words: (content.rotatingWords || []).join('\n'),
       })
     }
@@ -44,7 +44,7 @@ export default function AdminContent() {
             <Card className="space-y-4">
               <h2 className="font-display text-lg text-ink">Landing page hero</h2>
               <Field label="Main headline" hint="Line breaks are preserved on the landing page.">{area('heroHeadline', 3)}</Field>
-              <Field label="Supporting description">{area('heroDescription', 3)}</Field>
+              <Field label="Supporting description" hint="Optional. Leave empty to match the campaign design; it shows under the headline only if you fill it in.">{area('heroDescription', 3)}</Field>
               <Field label="Rotating hero words" hint="One per line — shown in random order">{area('words', 8)}</Field>
             </Card>
 
