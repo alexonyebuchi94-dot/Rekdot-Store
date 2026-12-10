@@ -8,6 +8,13 @@
     <link rel="shortcut icon" type="image/png" href="https://www.rekdot.com.ng/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Select the admin app manifest before the browser evaluates installability.
+      if (window.location.pathname.startsWith('/admin')) {
+        document.querySelector('link[rel="manifest"]').href = '/admin-manifest.json';
+        document.title = 'Rekdot Admin';
+      }
+    </script>
     <meta name="theme-color" content="#060A14" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
