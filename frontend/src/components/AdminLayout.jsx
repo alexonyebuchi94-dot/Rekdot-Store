@@ -54,7 +54,7 @@ export default function AdminLayout() {
         {open && <div className="fixed inset-0 bg-black/60 z-40 lg:hidden" onClick={() => setOpen(false)} />}
         <aside className={`fixed lg:sticky top-0 z-50 h-screen w-64 shrink-0 bg-surface border-r border-border flex flex-col transition-transform ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
           <div className="flex items-center gap-2 px-5 py-4 border-b border-border font-display text-xl text-ink">
-            <Logo size={24} showWordmark={false} /><span>Rek<span className="text-cyan">dot</span></span>
+            <Logo size={42} />
             <span className="text-muted text-xs font-sans tracking-normal ml-1">Admin</span>
           </div>
           <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Admin sections">
