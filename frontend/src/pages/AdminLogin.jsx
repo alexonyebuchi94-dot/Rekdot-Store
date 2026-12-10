@@ -28,7 +28,7 @@ export default function AdminLogin() {
     <div className="min-h-screen flex items-center justify-center px-6">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
-          <Logo size={44} />
+          <Logo size={44} showWordmark={false} />
           <h1 className="font-display text-3xl text-ink mt-4 tracking-wide">Rek<span className="text-cyan">dot</span> ADMIN</h1>
           <p className="text-muted text-sm mt-1">Sign in to manage your store</p>
         </div>
