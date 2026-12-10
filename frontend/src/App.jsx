@@ -1,4 +1,5 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import StoreLayout from './components/StoreLayout.jsx'
 import AdminLayout from './components/AdminLayout.jsx'
 import Home from './pages/Home.jsx'
@@ -40,6 +41,15 @@ import TermsConditions from './pages/legal/TermsConditions.jsx'
 import Warranty from './pages/legal/Warranty.jsx'
 
 export default function App() {
+  const { pathname } = useLocation()
+
+  // Admin area gets a dedicated install identity and launch destination.
+  useEffect(() => {
+    const manifest = document.querySelector('link[rel="manifest"]')
+    if (manifest) manifest.href = pathname.startsWith('/admin') ? '/admin-manifest.json' : '/manifest.json'
+    document.title = pathname.startsWith('/admin') ? 'Rekdot Admin' : 'Rekdot Store | Laptops, Computers & Tech Gadgets in Nigeria'
+  }, [pathname])
+
   return (
     <Routes>
       {/* Storefront — Navbar, Footer, cart, etc. */}
