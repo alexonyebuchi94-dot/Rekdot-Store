@@ -1,0 +1,26 @@
+{
+  "id": "/admin",
+  "name": "Rekdot Admin Portal",
+  "short_name": "Rekdot Admin",
+  "description": "Private administration portal for managing Rekdot Store.",
+  "start_url": "/admin/dashboard",
+  "scope": "/admin/",
+  "display": "standalone",
+  "background_color": "#060A14",
+  "theme_color": "#060A14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png?v=3",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
