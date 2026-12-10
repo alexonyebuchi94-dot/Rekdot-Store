@@ -1,5 +1,5 @@
 // Official Rekdot lockup: original R/cart mark with the spaced uppercase wordmark.
-export default function Logo({ size = 32 }) {
+export default function Logo({ size = 32, showWordmark = true }) {
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap" aria-label="Rekdot">
       <img
