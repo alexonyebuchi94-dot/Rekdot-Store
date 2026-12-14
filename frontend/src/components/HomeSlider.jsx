@@ -32,7 +32,7 @@ export default function HomeSlider() {
 
   return (
     <section
-      className="relative mx-auto max-w-[96rem] px-4 pt-7 sm:px-6 lg:px-8"
+      className="relative w-full px-3 pt-5 sm:px-5 sm:pt-6 lg:px-7 xl:px-9 2xl:px-12"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => { touch.current = e.touches[0].clientX }}
@@ -40,7 +40,7 @@ export default function HomeSlider() {
       aria-roledescription="carousel"
       aria-label="Featured videos and promotions"
     >
-      <div className={`relative ${s?.type === 'video' ? 'aspect-video' : 'aspect-[16/9] sm:aspect-[21/8]'} overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_18px_50px_rgba(0,0,0,.14)]`}>
+      <div className="relative w-full aspect-[4/3] sm:aspect-video max-h-[82svh] overflow-hidden rounded-xl sm:rounded-2xl border border-border bg-black shadow-[0_18px_50px_rgba(0,0,0,.14)]">
         {slides.map((sl, idx) => {
           const active = idx === i
           const layerClass = `absolute inset-0 transition-opacity duration-700 ${active ? 'opacity-100' : 'pointer-events-none opacity-0'}`
@@ -54,13 +54,13 @@ export default function HomeSlider() {
                     controls
                     preload="metadata"
                     aria-label={sl.title || 'Rekdot promotional video'}
-                    className="h-full w-full bg-black object-contain"
+                    className="absolute inset-0 block h-full w-full bg-black object-cover"
                   />
                 : <Link to={sl.to || '/shop'} tabIndex={active ? 0 : -1} className="block h-full w-full">
                     <img
                       src={sl.src || slideArt(sl.title || 'Rekdot', sl.sub || '', HUES[idx % HUES.length], 'flyer')}
                       alt={sl.title || 'Rekdot promotion'}
-                      className="h-full w-full bg-[#10151d] object-contain"
+                      className="h-full w-full bg-[#10151d] object-cover"
                     />
                   </Link>}
             </div>
