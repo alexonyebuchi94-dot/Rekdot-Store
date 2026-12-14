@@ -60,7 +60,7 @@ export default function HomeSlider() {
                     <img
                       src={sl.src || slideArt(sl.title || 'Rekdot', sl.sub || '', HUES[idx % HUES.length], 'flyer')}
                       alt={sl.title || 'Rekdot promotion'}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full bg-[#10151d] object-contain"
                     />
                   </Link>}
             </div>
