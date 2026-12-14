@@ -50,7 +50,7 @@ function Inner({ isLanding }) {
   return (
     <>
       <ChristmasBanner />
-      {!isLanding && <Navbar />
+      {!isLanding && <Navbar />}
       <main className="flex-1 w-full">
         <Outlet />
       </main>
