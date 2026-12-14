@@ -6,6 +6,7 @@ import Footer from './Footer.jsx'
 import CompareBar from './CompareBar.jsx'
 import Loader from './Loader.jsx'
 import ChatLauncher from './ChatLauncher.jsx'
+import ChristmasBanner from './ChristmasBanner.jsx'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -48,7 +49,8 @@ export default function StoreLayout() {
 function Inner({ isLanding }) {
   return (
     <>
-      {!isLanding && <Navbar />}
+      <ChristmasBanner />
+      {!isLanding && <Navbar />
       <main className="flex-1 w-full">
         <Outlet />
       </main>
