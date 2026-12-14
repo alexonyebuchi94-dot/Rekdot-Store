@@ -155,7 +155,7 @@ export default function Shop() {
               <button onClick={clearAll} className="text-cyan hover:underline text-sm">Clear all filters</button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
               {filtered.map((p) => <ProductCard key={p.id} product={p} onQuickView={setQv} />)}
             </div>
           )}
