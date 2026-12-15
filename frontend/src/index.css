@@ -1062,3 +1062,32 @@ h1, h2, h3, h4, h5, h6, .font-display { font-family: "Manrope", sans-serif; }
 }
 @media (max-width: 380px) { .rekdot-hero--full-art .rekdot-hero__cta-visible { left: .75rem; } }
 @media (prefers-reduced-motion: reduce) { .rekdot-hero--full-art .rekdot-hero__cta-visible { transition: none; } }
+
+
+/* REKDOT DESKTOP PAGE-SCROLL FIX — keep the storefront on the document scroller.
+   Prevents nested/fixed layout rules from trapping the mouse wheel or trackpad. */
+html, body, #root {
+  min-height: 100%;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: auto !important;
+}
+body {
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#root {
+  min-height: 100vh;
+}
+.rekdot-categories {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+.rekdot-category-grid {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  touch-action: pan-y;
+}
