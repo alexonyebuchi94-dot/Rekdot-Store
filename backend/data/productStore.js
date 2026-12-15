@@ -27,7 +27,52 @@ if (!isDBConnected()) buildSeedProducts().forEach((p) => memProducts.set(p.id, p
 // Starter categories (admin can edit them afterwards)
 export async function seedCategoriesIfEmpty() {
   const col = collection('categories')
-  if ((await col.all()).length === 0) for (const c of seedCategories) await col.put(c)
+
+  // Add the expanded Rekdot taxonomy without overwriting category images or
+  // other settings already maintained in the admin portal.
+  for (const category of seedCategories) {
+    const existing = await col.get(category.id)
+    if (!existing) await col.put(category)
+  }
+
+  // Move products from the previous four-category structure before removing
+  // its legacy categories. Existing product IDs, stock and pricing are kept.
+  const legacy = new Set(['laptop', 'desktop', 'tech-gadgets', 'gaming-gadgets'])
+  const allProducts = await getAllProducts()
+  for (const product of allProducts) {
+    if (!legacy.has(product.category)) continue
+    let category = product.category
+    let sub = product.sub || ''
+    if (category === 'laptop') {
+      if (sub === 'laptop') { category = 'laptops'; sub = 'business-laptops' }
+      else if (sub === 'laptop-accessories') category = 'accessories'
+      else if (sub === 'laptop-parts') { category = 'pc-components'; sub = 'memory-storage' }
+    } else if (category === 'desktop') {
+      if (sub === 'desktop') {
+        category = 'desktops'
+        sub = /all-in-one/i.test(product.name) ? 'all-in-one-pcs' : /mini pc/i.test(product.name) ? 'mini-pcs' : /workstation/i.test(product.name) ? 'workstations' : 'desktop-pcs'
+      } else if (sub === 'desktop-accessories') {
+        if (/monitor/i.test(product.name)) { category = 'monitors'; sub = 'professional-monitors' }
+        else { category = 'accessories'; sub = /keyboard|mouse/i.test(product.name) ? 'keyboards-mice' : 'desktop-accessories' }
+      } else if (sub === 'desktop-parts') {
+        category = 'pc-components'
+        sub = /graphics card/i.test(product.name) ? 'graphics-cards' : /power supply|psu/i.test(product.name) ? 'power-supplies-cooling' : 'memory-storage'
+      }
+    } else if (category === 'tech-gadgets') {
+      if (/portable ssd/i.test(product.name)) { category = 'pc-components'; sub = 'memory-storage' }
+      else if (/smartwatch/i.test(product.name)) { category = 'smart-gadgets'; sub = 'wearables' }
+      else if (/earbuds|headset/i.test(product.name)) { category = 'smart-gadgets'; sub = 'audio' }
+      else if (/power bank/i.test(product.name)) { category = 'smart-gadgets'; sub = 'power-banks' }
+      else if (/smart bulb/i.test(product.name)) { category = 'smart-gadgets'; sub = 'smart-home' }
+      else { category = 'smart-gadgets'; sub = '' }
+    } else if (category === 'gaming-gadgets') {
+      category = 'gaming'
+      sub = /controller/i.test(product.name) ? 'controllers' : 'gaming-peripherals'
+    }
+    await updateProduct(product.id, { category, sub })
+  }
+
+  for (const id of legacy) await col.remove(id)
 }
 
 // Runs once: the old kitchen/electronics stock is removed and the new catalog is installed.
