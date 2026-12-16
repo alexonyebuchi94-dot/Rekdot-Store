@@ -115,18 +115,34 @@ export default function ProductPage() {
         image={(product.images && product.images[0]) || product.image}
         jsonLd={{
           '@context': 'https://schema.org',
-          '@type': 'Product',
-          name: product.name,
-          description: product.description,
-          image: product.images || [product.image],
-          brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,
-          sku: product.sku || undefined,
-          offers: {
-            '@type': 'Offer',
-            priceCurrency: 'NGN',
-            price: product.price,
-            availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-          },
+          '@graph': [
+            {
+              '@type': 'Product',
+              name: product.name,
+              description: product.description,
+              image: (product.images?.length ? product.images : [product.image]).filter(Boolean),
+              brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,
+              sku: product.sku || undefined,
+              category: catName(product.category),
+              url: 'https://www.rekdot.com.ng/product/' + product.id,
+              offers: {
+                '@type': 'Offer',
+                url: 'https://www.rekdot.com.ng/product/' + product.id,
+                priceCurrency: 'NGN',
+                price: product.price,
+                availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+                seller: { '@type': 'Organization', name: 'Rekdot Store Limited', url: 'https://www.rekdot.com.ng' },
+              },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.rekdot.com.ng/home' },
+                { '@type': 'ListItem', position: 2, name: 'Shop', item: 'https://www.rekdot.com.ng/shop' },
+                { '@type': 'ListItem', position: 3, name: product.name, item: 'https://www.rekdot.com.ng/product/' + product.id },
+              ],
+            },
+          ],
         }}
       />
       <nav className="text-xs text-muted mb-6 flex flex-wrap gap-1.5" aria-label="Breadcrumb">
@@ -139,7 +155,7 @@ export default function ProductPage() {
           <div className="rounded-lg overflow-hidden border border-border bg-surface aspect-square mb-3">
             <img
               src={(product.images && product.images[activeImage]) || product.image}
-              alt={product.name}
+              alt={product.brand ? product.brand + ' ' + product.name + ' product photo' : product.name + ' product photo'}
               className="w-full h-full object-cover"
             />
           </div>
@@ -153,7 +169,7 @@ export default function ProductPage() {
                     i === activeImage ? 'border-cyan' : 'border-border hover:border-muted'
                   }`}
                 >
-                  <img src={img} alt={`${product.name} ${i + 1}`} className="w-full h-full object-cover" />
+                  <img src={img} alt={product.brand ? product.brand + ' ' + product.name + ' alternate product view ' + (i + 1) : product.name + ' alternate product view ' + (i + 1)} className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
